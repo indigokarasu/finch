@@ -1,0 +1,5 @@
+name: "finch"
+title: "Finch"
+description: "Learn from the user's corrections. Reviews recent chats and proposes rules, keeps memory usable, shows what is in flight."
+category: "Work and knowledge"
+include_in_prompt: true

@@ -1,0 +1,12 @@
+{
+  "name": "finch",
+  "owner": { "name": "Indigo Karasu" },
+  "metadata": { "description": "Finch, one skill for Hermes, Claude and Muse." },
+  "plugins": [
+    {
+      "name": "finch",
+      "source": "./",
+      "description": "Learns from your corrections, keeps memory within its limit, and tracks what is in flight."
+    }
+  ]
+}

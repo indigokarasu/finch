@@ -1,5 +1,30 @@
 # Changelog
 
+## [4.0.0] - unreleased
+
+One Finch for Hermes, Claude Code, Claude Duet, Muse Code and the Muse app. Moving from 3.x: `skills/finch/platforms/hermes.md`.
+
+### Changed
+- **Finch is defined by six results** the user gets on every platform. Each platform has a guide for reaching them with its own history, memory, lists and scheduling.
+- **Claude Duet and the Muse app need no script.** In Claude Code and Muse Code the script reads history and keeps the record, and the agent saves its own memory. In Hermes the script also writes memory.
+- **Rules are proposed, not written.** Each one needs an exact quote from the user and their yes.
+- **The tracker takes small changes.** The model no longer rewrites the whole record on every run.
+- **Lessons from Finch's Muse port**, which ran for real: read messages directly, count a copied message once, treat a repeated correction as a fault to find, prove that a quiet week was quiet, and check that a moved entry arrived.
+- **The skill folder now has the `skill.yaml`** that the Muse app needs.
+- **A review that stops gets noticed.** The date of the last one is kept where another job or every session sees it.
+- **SKILL.md is about 1,000 tokens**, plus one guide.
+
+### Fixed
+- The memory guard takes the same lock as Hermes's memory tool. It used its own lock file before and could write at the same moment.
+- When rules alone are over the limit, nothing is removed. 3.x deleted everything else and wrote the file.
+- The script writes only Hermes's memory. 3.x would have cut a Claude memory index down to Hermes's limit.
+- Removing one entry no longer removes every line that contains its text.
+- A history source that can't be read is reported as a gap, not as "nothing found".
+- The install commands name paths that exist.
+
+### Removed
+- The scan and its ledger, server watchers, the mail reader, the forgetting curve, retired docs, and unasked edits to other skills. They remain in the 3.4.0 tag.
+
 ## [3.4.0] - 2026-11-15
 
 ### Fixed

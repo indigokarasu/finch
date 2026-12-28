@@ -1,0 +1,17 @@
+{
+  "description": "Saves each message you type to a file on this computer, so Finch can review it later.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/skills/finch/scripts/finch.py", "capture"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
