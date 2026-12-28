@@ -383,12 +383,19 @@ def message(platform, session, ts, text, before=""):
     text = clean(text)
     if not text or text == "[not the user's words]" or text.startswith(JOB_START):
         return None
-    row = {"id": key_of(session, text), "ts": iso(ts), "platform": platform, "session": str(session), "text": text}
+    # The day is part of the id: a "No" said again next week is a new message.
+    row = {"id": key_of("%s %s" % (session, iso(ts)[:10]), text), "ts": iso(ts), "platform": platform, "session": str(session), "text": text}
     if HINT.search(text):
         row["hint"] = True
         if before:
             row["before"] = clean(before)[-300:]
     return row
+
+
+def twin(row):
+    """The same for every copy of one message. A continued session can replay
+    older messages under a new session id, with their old times."""
+    return key_of(row["ts"], row["text"])
 
 
 def text_of(content):
@@ -511,7 +518,11 @@ def cmd_collect(ctx, args):
             if r["id"] not in merged or ("before" in r and "before" not in merged[r["id"]]):
                 merged[r["id"]] = r
     reviewed = _json_file(ctx.path("reviewed.json"), {})
-    fresh = sorted((r for k, r in merged.items() if k not in reviewed), key=lambda r: r["ts"])
+    once = {}
+    for r in merged.values():
+        if r["id"] not in reviewed and twin(r) not in reviewed:
+            once.setdefault(twin(r), r)
+    fresh = sorted(once.values(), key=lambda r: r["ts"])
     batch, size = [], 0
     for r in fresh:
         size += len(r["text"]) + len(r.get("before", ""))
@@ -541,7 +552,7 @@ def cmd_done(ctx, args):
     path = ctx.path("reviewed.json")
     with locked(path):
         seen = {k: t for k, t in _json_file(path, {}).items() if t > time.time() - 120 * DAY}
-        seen.update({m["id"]: int(time.time()) for m in batch["messages"]})
+        seen.update({k: int(time.time()) for m in batch["messages"] for k in (m["id"], twin(m))})
         write_json(path, seen)
     return {"ok": True, "reviewed": len(batch["messages"])}
 

@@ -50,6 +50,7 @@ platforms.
 - The Muse app was then set up as an update to an older skill, with 39,793 characters of memory. Moving notes to a topic file left 475, with both rules intact.
 - A week later, a run with nobody present found that one rule was missing and one had been reworded. It put both back and sent no message.
 - A new session whose memory said the last review was 14 days ago told the user that the job had stopped.
+- The update was run again with the lessons from Muse's own version. It counted a copied message once, caught the short correction "Stop. I said no weather", and proposed changing the scheduled brief that caused it instead of adding a rule. It also reported seven weeks with no messages as unread, not quiet.
 - "It runs without them" has not been run on a real schedule anywhere.
 - Muse Code has not been run at all. Its cron command is built from Meta's docs.
 - Nothing has been tried in the real Muse app.

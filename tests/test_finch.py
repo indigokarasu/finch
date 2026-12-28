@@ -124,6 +124,13 @@ class Detection(Case):
             self.assertEqual("command" in jobs[0], name != "claude-code")
         self.assertIn("exec --disable-approval 'Use the finch skill", self.finch("muse-code", "schedule")["jobs"][0]["command"])
 
+    def test_the_muse_skill_file_matches_the_skill(self):
+        skill = (REPO / "skills/finch/SKILL.md").read_text(encoding="utf-8")
+        muse = (REPO / "skills/finch/skill.yaml").read_text(encoding="utf-8")
+        for key in ("name", "description"):
+            value = skill.split("\n%s: " % key, 1)[1].split("\n", 1)[0]
+            self.assertIn('%s: "%s"' % (key, value), muse)
+
     def test_a_review_that_stopped_is_noticed(self):
         self.assertIsNone(self.finch("claude-code", "track", "show")["last_review"])
         self.say("claude-code", "hello there")
@@ -185,6 +192,20 @@ class History(Case):
         out = self.finch("hermes", "collect")
         self.assertEqual([m["text"] for m in out["messages"]], ["No, never use tables"])
         self.assertEqual(out["messages"][0]["before"], "Here is a table")
+
+    def test_a_replayed_message_counts_once_and_a_repeated_one_twice(self):
+        t = time.time() - 3 * 86400
+        self.hermes_db([("local", "user", "No tables please", t), ("continued", "user", "No tables please", t)])
+        out = self.finch("hermes", "collect")
+        self.assertEqual(len(out["messages"]), 1)
+        self.finch("hermes", "done", out["batch"])
+        self.assertIn("quiet", self.finch("hermes", "collect"))
+        db = sqlite3.connect(self.home / ".hermes" / "state.db")
+        db.execute("INSERT INTO messages (session_id, role, content, timestamp) VALUES ('continued', 'user', 'No tables please', ?)", (t,))
+        db.execute("INSERT INTO messages (session_id, role, content, timestamp) VALUES ('local', 'user', 'No tables please', ?)", (t + 2 * 86400,))
+        db.commit()
+        db.close()
+        self.assertEqual(len(self.finch("hermes", "collect")["messages"]), 1)
 
     def test_hermes_older_database_without_newer_columns(self):
         self.hermes_db([("local", "user", "hello there", time.time())], summary=False)

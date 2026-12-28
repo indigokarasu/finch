@@ -16,7 +16,7 @@ needed, and this session's disk doesn't last.
 
 1. Read "Finch: reviewed through", "Finch: not read" and "Finch: declined" in memory.
 2. Read the user's own messages since that time: this chat's timeline, their other channels, and threads where they wrote. Relays, scheduled posts and quoted text are not the user.
-3. Compare with the rules already in memory. If a rule there was broken again, say so. A second copy doesn't help.
+3. Compare with the rules already in memory. If a rule there was broken again, look for the cause in the scheduled task, skill or note where it should act, and propose changing that.
 4. Save the open proposals to memory under "Finch: waiting", then post them here, numbered, each with their exact words and the date.
 5. On their answer, clear them from "Finch: waiting", save accepted rules and facts to memory, and each no with its date under "Finch: declined".
 6. Set "Finch: reviewed through" to the newest message you read, and add "if this is over 8 days old, the weekly review has stopped: tell the user". Every session loads it, so one of them will notice. List any chat you couldn't read under "Finch: not read", with the time to start from.

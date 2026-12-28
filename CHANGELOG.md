@@ -9,6 +9,8 @@ One Finch for Hermes, Claude Code, Claude Duet, Muse Code and the Muse app. Movi
 - **Claude Duet and the Muse app need no script.** In Claude Code and Muse Code the script reads history and keeps the record, and the agent saves its own memory. In Hermes the script also writes memory.
 - **Rules are proposed, not written.** Each one needs an exact quote from the user and their yes.
 - **The tracker takes small changes.** The model no longer rewrites the whole record on every run.
+- **Lessons from Finch's Muse port**, which ran for real: read messages directly, count a copied message once, treat a repeated correction as a fault to find, prove that a quiet week was quiet, and check that a moved entry arrived.
+- **The skill folder now has the `skill.yaml`** that the Muse app needs.
 - **A review that stops gets noticed.** The date of the last one is kept where another job or every session sees it.
 - **SKILL.md is about 1,000 tokens**, plus one guide.
 
