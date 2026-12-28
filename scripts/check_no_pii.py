@@ -387,7 +387,7 @@ def main() -> int:
         print(f"\nFAIL: {ship} PII finding(s) that WOULD SHIP "
               f"({local} more in gitignored host-only files), "
               f"across {scanned} scanned file(s).")
-        print("Genericise before committing — see references/reference-file-workflow.md")
+        print("Genericise before committing")
         return 1
     if escapes:
         return 1

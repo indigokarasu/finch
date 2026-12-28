@@ -1,53 +1,54 @@
 # Finch
 
 <p align="center">
-  <img src="./assets/readme/hero.jpg" width="100%" alt="Finch — OCAS self-improvement orchestrator">
+  <img src="./assets/readme/hero.jpg" width="100%" alt="Finch, a self-improvement skill for AI agents">
 </p>
 
-> Mines session history for learning signals, keeps MEMORY.md within its cap, and records what is in flight. It observes and records; it does not act.
+> Tell your agent something once. Finch finds your corrections, proposes them as rules with your own words as evidence, and keeps memory short enough to be read.
 
-## Why Finch?
+One skill for **Hermes**, **Claude Code**, **Claude Duet**, **Muse Code** and the **Muse app**. You get the same six results in each. How they are reached differs, because each platform has its own history, memory and scheduling.
 
-Skills drift. Finch catches the drift: it scans session transcripts for corrections, directives, breakthroughs and methodologies, then routes each one to where it belongs, so the system improves without manual bookkeeping.
+## What you get
 
-## Quick start
+1. **It sticks.** Correct something once, and later sessions follow it.
+2. **It's yours.** Every rule rests on your own words, and you said yes to it.
+3. **Memory stays usable.** It fits what the agent loads, and no rule is lost to make room.
+4. **You see what's in flight** without keeping the list yourself.
+5. **It runs without you,** and speaks up only when there is something to decide.
+6. **It's honest.** If it couldn't read something, it says so.
 
-```bash
-hermes skills install ocas-finch
-```
+| | Sticks | Yours | Memory usable | In flight | Runs alone | Honest |
+|---|---|---|---|---|---|---|
+| [Hermes](skills/finch/platforms/hermes.md) | yes | yes | yes | tracker page | yes | yes |
+| [Claude Code](skills/finch/platforms/claude-code.md) | yes | yes | yes | tracker page | yes | yes |
+| [Claude Duet](skills/finch/platforms/claude-duet.md) | yes | yes | yes | Tasks page | yes | yes |
+| [Muse Code](skills/finch/platforms/muse-code.md) | yes | yes | yes | tracker page | yes, with cron | yes |
+| [Muse app](skills/finch/platforms/muse-app.md) | yes | yes | yes | a page Muse keeps | yes | yes |
 
-## What it does
+The table is the design. What has actually been run is in [evals/outcomes.md](evals/outcomes.md).
 
-- **Mines sessions** for corrections, Always/Never directives, breakthroughs and methodologies.
-- **Routes findings:** directives go to MEMORY.md through `memory_guard.py`; skill patches are staged for `ocas-fellow` review; user-scoped signals go to Chronicle.
-- **Compacts MEMORY.md** to stay within its character cap without losing directives.
-- **Tracks work in flight** (`finch:track`): projects, in-flight tasks and todos from sessions, journals and logs, written to `tracker.json` and `tracker.md`.
-- **Scans system health** (`finch:scan`): sessions, cron health, kanban and system signals, with a ledger entry per scan.
+## Install
 
-Since 3.3.0 Finch does not read email, calendar or Drive, and it does not execute tasks. Mentor routes tasks to the owning skill.
+| Where | How |
+|---|---|
+| Claude Code, Claude Duet | `/plugin install finch --marketplace indigokarasu/finch` |
+| Hermes | `hermes skills install indigokarasu/finch/skills/finch` |
+| Muse Code | [Steps](skills/finch/platforms/muse-code.md#install) |
+| Muse app | [Steps](skills/finch/platforms/muse-app.md#install) |
 
-## Jobs and commands
+Then ask your agent to "run a finch review".
 
-| Name | What it does |
-|------|--------------|
-| `finch:scan` | Scheduled signal scan (every 2h) |
-| `finch:track` | Records projects, in-flight tasks and todos |
-| `finch:daily` / `finch:weekly` | Daily mining and compaction; weekly review |
-| `finch.mine` | Mine sessions for signals only |
-| `finch.compact` | Compact MEMORY.md only |
-| `finch.dry-run` | Full pipeline without writing anything |
+## What it doesn't do
+
+It doesn't act on tasks, read your mail or calendar, or change other skills by itself.
 
 ## Development
 
 ```bash
-python -m unittest discover -s tests -v   # includes every scripts/test_*.py suite
-python scripts/check_no_pii.py            # must pass before any push
+python -m unittest discover -s tests -v
+python scripts/check_no_pii.py     # must pass before any push
 ```
 
-This repo is public. Publish through a PR that CI checks, never a blind `git add -A` to `main`: see `references/reference-file-workflow.md` § Publishing. Reference docs are indexed in `references/README.md`.
-
-## Dependencies
-
-Hermes Agent runtime. Reads session transcripts, journals, logs and MEMORY.md from the active profile.
+Start from the six results, not from the script. A platform gets its own guide in `skills/finch/platforms/` and uses what it already has. `finch.py` (Python 3.9+, standard library only) helps where a platform lacks something. This repo is public: tests use made-up data only.
 
 *Part of the [OCAS Agent Suite](https://github.com/indigokarasu).*

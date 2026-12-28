@@ -50,7 +50,6 @@ if [ -n "$(ls -A "$tmp" 2>/dev/null)" ]; then
         echo "" >&2
         echo "pre-commit: the staged snapshot contains personal data." >&2
         echo "Genericise it, or gitignore the file if it is host-local." >&2
-        echo "See references/reference-file-workflow.md." >&2
         failed=1
     fi
 fi

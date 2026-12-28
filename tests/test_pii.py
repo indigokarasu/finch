@@ -149,7 +149,7 @@ class ShippingIsDecidedByTheIgnoreList(unittest.TestCase):
         is removed in `finally`, and the scan is asserted to have seen it, so
         a green that never measured anything cannot pass.
         """
-        probe_rel = "references/_test_untracked_leak_probe.md"
+        probe_rel = "skills/_test_untracked_leak_probe.md"
         probe = REPO / probe_rel
         self.assertFalse(probe.exists(), f"stale probe left behind: {probe_rel}")
         probe.write_text(self._PII, encoding="utf-8")
@@ -176,16 +176,6 @@ def _classify(repo: Path, f: Path) -> set[str]:
     rel = f.resolve().relative_to(repo.resolve()).as_posix()
     ignored = check_no_pii.ignored_paths(repo, [rel])
     return set() if rel in ignored else {rel}
-
-
-class GenericisationRuleDocumented(unittest.TestCase):
-    """The authoring rule must stay in the workflow doc finch follows."""
-
-    def test_workflow_doc_has_genericise_rule(self):
-        doc = (REPO / "references" / "reference-file-workflow.md").read_text(encoding="utf-8")
-        self.assertIn("Genericise Before You Write", doc)
-        self.assertIn("check_no_pii.py", doc)
-        self.assertIn("<counterparty>", doc)
 
 
 if __name__ == "__main__":

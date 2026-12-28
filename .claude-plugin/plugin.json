@@ -1,0 +1,9 @@
+{
+  "name": "finch",
+  "version": "4.0.0",
+  "description": "Learns from your corrections: proposes rules with your own words as evidence, keeps memory within its limit, and tracks what is in flight.",
+  "author": { "name": "Indigo Karasu" },
+  "repository": "https://github.com/indigokarasu/finch",
+  "license": "MIT",
+  "keywords": ["self-improvement", "memory", "corrections"]
+}
