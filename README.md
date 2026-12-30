@@ -8,6 +8,17 @@
 
 One skill for **Hermes**, **Claude Code**, **Claude Duet**, **Muse Code** and the **Muse app**. You get the same six results in each. How they are reached differs, because each platform has its own history, memory and scheduling.
 
+## Quickstart
+
+| Where | How |
+|---|---|
+| Claude Code, Claude Duet | `/plugin install finch --marketplace indigokarasu/finch` |
+| Hermes | `hermes skills install indigokarasu/finch/skills/finch` |
+| Muse Code | [Steps](skills/finch/platforms/muse-code.md#install) |
+| Muse app | [Steps](skills/finch/platforms/muse-app.md#install) |
+
+Then ask your agent to "run a finch review".
+
 ## What you get
 
 1. **It sticks.** Correct something once, and later sessions follow it.
@@ -26,17 +37,6 @@ One skill for **Hermes**, **Claude Code**, **Claude Duet**, **Muse Code** and th
 | [Muse app](skills/finch/platforms/muse-app.md) | yes | yes | yes | a page Muse keeps | yes | yes |
 
 The table is the design. What has actually been run is in [evals/outcomes.md](evals/outcomes.md).
-
-## Install
-
-| Where | How |
-|---|---|
-| Claude Code, Claude Duet | `/plugin install finch --marketplace indigokarasu/finch` |
-| Hermes | `hermes skills install indigokarasu/finch/skills/finch` |
-| Muse Code | [Steps](skills/finch/platforms/muse-code.md#install) |
-| Muse app | [Steps](skills/finch/platforms/muse-app.md#install) |
-
-Then ask your agent to "run a finch review".
 
 ## What it doesn't do
 
